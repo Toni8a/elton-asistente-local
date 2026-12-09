@@ -1,0 +1,25 @@
+# Plantilla de servicio systemd DE USUARIO para la app web de Elton.
+# NO está instalado. Para instalarlo (el dueño, cuando quiera; sin sudo):
+#   mkdir -p ~/.config/systemd/user
+#   cp ~/elton/herramientas/elton-web.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now elton-web
+# Antes hay que crear la contraseña: cd ~/elton && python3 -m web.clave
+# Ver docs/APP_WEB.md.
+
+[Unit]
+Description=Elton: app web local (solo 127.0.0.1)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/elton
+ExecStart=/usr/bin/python3 -B -m web.servidor --puerto 8765
+Restart=on-failure
+RestartSec=5
+# Endurecimiento que no necesita privilegios.
+NoNewPrivileges=true
+UMask=0077
+
+[Install]
+WantedBy=default.target

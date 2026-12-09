@@ -1,0 +1,17 @@
+{
+  "name": "Elton",
+  "short_name": "Elton",
+  "description": "Asistente local Elton",
+  "lang": "es",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#1f3a5f",
+  "theme_color": "#1f3a5f",
+  "icons": [
+    {"src": "/estatico/icono.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
+    {"src": "/estatico/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/estatico/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/estatico/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

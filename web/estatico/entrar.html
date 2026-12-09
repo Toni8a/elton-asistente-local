@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f3a5f">
+<title>Elton · Entrar</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/estatico/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/estatico/icono-192.png">
+<link rel="stylesheet" href="/estatico/estilo.css">
+<script src="/estatico/entrar.js" defer></script>
+</head>
+<body class="pagina-entrar">
+<main class="tarjeta-entrar">
+  <img src="/estatico/icono.svg" alt="" class="logo" width="72" height="72">
+  <h1>Elton</h1>
+  <p class="sub">Tu asistente local. Escribe tu contraseña para entrar.</p>
+  <form id="formulario" autocomplete="on">
+    <label for="clave">Contraseña</label>
+    <input id="clave" name="clave" type="password" autocomplete="current-password" required autofocus>
+    <button type="submit" id="boton-entrar" class="principal">Entrar</button>
+  </form>
+  <p id="mensaje" class="mensaje-error" role="alert" hidden></p>
+</main>
+</body>
+</html>

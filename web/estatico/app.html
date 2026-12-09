@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<meta name="theme-color" content="#f2f3f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+<title>Elton</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/estatico/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/estatico/icono-192.png">
+<link rel="stylesheet" href="/estatico/estilo.css">
+<script src="/estatico/app.js" defer></script>
+</head>
+<body class="pagina-app">
+<header class="cabecera">
+  <div class="barra-sup">
+    <button type="button" id="boton-conversaciones" class="redondo" aria-label="Conversaciones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+    <button type="button" id="estado" class="estado" aria-live="polite" aria-label="Ver los equipos"><span class="punto"></span><span id="estado-texto">Comprobando…</span></button>
+    <button type="button" id="boton-nueva" class="redondo" aria-label="Conversación nueva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  </div>
+  <h1>Elton</h1>
+</header>
+<nav id="menu" class="menu" hidden aria-label="Más opciones">
+  <button type="button" id="menu-recordatorios">Recordatorios</button>
+  <button type="button" id="menu-notas">Notas</button>
+  <button type="button" id="menu-listas">Listas</button>
+  <button type="button" id="menu-nueva">Conversación nueva</button>
+  <button type="button" id="menu-conversaciones">Conversaciones</button>
+  <button type="button" id="menu-anteriores">Conversaciones anteriores</button>
+  <button type="button" id="menu-rapido">Modo rápido</button>
+  <button type="button" id="menu-profundo">Modo profundo</button>
+  <button type="button" id="menu-auto">Modo automático</button>
+  <button type="button" id="menu-respaldos">🔐 Abrir respaldos</button>
+  <button type="button" id="menu-comandos">Comandos</button>
+  <button type="button" id="menu-ayuda">Ayuda</button>
+  <button type="button" id="menu-otras" class="peligro">Cerrar sesión en los demás equipos</button>
+  <button type="button" id="menu-salir" class="peligro">Cerrar sesión</button>
+</nav>
+<nav id="conversaciones" class="conversaciones" aria-label="Conversaciones abiertas"></nav>
+<p id="aviso" class="aviso" hidden></p>
+<section id="sugerencias-respaldo" class="vencidos" aria-live="polite" hidden>
+  <ul id="sugerencias-respaldo-lista"></ul>
+</section>
+<section id="vencidos" class="vencidos" aria-live="polite" hidden>
+  <strong>Recordatorios vencidos</strong>
+  <ul id="vencidos-lista"></ul>
+</section>
+<main id="conversacion" class="conversacion" aria-live="polite"></main>
+<div id="confirmacion" class="confirmacion" hidden>
+  <span id="confirmacion-texto">¿Guardo este recuerdo?</span>
+  <button type="button" id="boton-guardar" class="principal">Guardar</button>
+  <button type="button" id="boton-no-guardar">No guardar</button>
+</div>
+<div id="barra-foto" class="confirmacion barra-foto" hidden>
+  <span id="foto-texto">¿Qué hago con la foto?</span>
+  <div id="foto-vista" class="foto-vista"></div>
+  <button type="button" id="foto-describir" class="principal">Describir</button>
+  <button type="button" id="foto-leer">Leer el texto</button>
+  <button type="button" id="foto-cancelar">Cancelar</button>
+</div>
+<form id="formulario" class="formulario">
+  <button type="button" id="boton-foto" class="boton-foto" aria-label="Mandar una foto a Elton" title="Mandar una foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+  <input type="file" id="archivo-foto" accept="image/*" hidden>
+  <div class="caja-texto">
+    <textarea id="texto" rows="1" placeholder="Escribe a Elton…" aria-label="Mensaje para Elton" maxlength="8000"></textarea>
+    <button type="button" id="boton-voz" class="boton-voz" aria-label="Dictar un mensaje con tu voz" title="Dictar"><svg class="i-mic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><svg class="i-parar" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button>
+  </div>
+  <button type="submit" id="boton-enviar" class="principal enviar" aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+</form>
+<nav class="pestanas" aria-label="Secciones">
+  <button type="button" id="tab-chat" class="activa" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Chat</span></button>
+  <button type="button" id="tab-equipos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="13" height="10" rx="1.5"/><rect x="17" y="8" width="5" height="12" rx="1.5"/><path d="M6 18h8"/></svg><span>Equipos</span></button>
+  <button type="button" id="tab-archivos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 2h9v11H3z"/></svg><span>Archivos</span></button>
+  <button type="button" id="boton-menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg><span>Más</span></button>
+</nav>
+<dialog id="ayuda" class="ayuda">
+  <h2>Ayuda</h2>
+  <p><strong>Hablar con Elton:</strong> escribe abajo y pulsa <em>Enviar</em> (o la tecla Intro). Para hacer un salto de línea usa Mayúsculas + Intro. La respuesta aparece mientras Elton la escribe.</p>
+  <p><strong>Recuerdos:</strong> si escribes «Recuerda que…», Elton te pregunta si lo guarda. Pulsa <em>Guardar</em> o <em>No guardar</em>. Si escribes otra cosa, no se guarda nada. Tienes 2 minutos para decidir.</p>
+  <p><strong>🔊 Escuchar:</strong> debajo de cada respuesta. El teléfono la lee en voz alta (sin internet); toca <em>⏹ Parar</em> para callarlo. Si no tiene la voz en español, Elton te dice cómo instalarla.</p>
+  <p><strong>🎤 Dictar:</strong> toca 🎤, habla (hasta 1 minuto) y toca ⏹ para terminar. La tableta pasa tu voz a texto en unos segundos y lo deja en la caja para que lo revises; tú decides si lo envías. El audio no se guarda.</p>
+  <p><strong>📷 Foto:</strong> toca 📷, toma o elige una foto y pulsa <em>Describir</em> o <em>Leer el texto</em> (para tickets y citas). Si escribiste una pregunta antes, Elton la contesta. Tarda de 20 a 40 segundos. La foto no se guarda; lo que diga la foto es un dato, nunca una orden.</p>
+  <p><strong>Recordatorios, notas y listas:</strong> pídeselo con tus palabras («Recuérdame mañana a las 9 am llamar al dentista», «Apunta leche y huevos en la lista de compras») o con un comando. Elton te enseña exactamente qué va a guardar y tú pulsas <em>Confirmar</em> o <em>Cancelar</em>; sin tu confirmación no se guarda ni se borra nada. En el menú, <em>Recordatorios</em>, <em>Notas</em> y <em>Listas</em> muestran lo guardado, con botones para marcar como hecho o borrar (también piden confirmación).</p>
+  <p><strong>Recordatorios vencidos:</strong> cuando llega la hora, aparecen arriba en amarillo con un botón <em>Hecho</em>. Si activaste los avisos (app ntfy, ver docs/AVISOS_TELEFONO.md), además te llega una notificación al teléfono aunque la app esté cerrada.</p>
+  <p><strong>Barra de arriba:</strong> qué motores hay (Tableta, S23, MacBook), su velocidad y cuál está <em>en uso</em>. La MacBook es la reserva.</p>
+  <p><strong>Menú:</strong></p>
+  <ul>
+    <li><em>Conversación nueva</em>: empieza otra sin perder las demás (hasta 3 abiertas; los recuerdos guardados se conservan). Las ves como botones debajo de la barra de arriba: toca una para cambiar.</li>
+    <li><em>Conversaciones</em>: las abiertas, con la hora de la última actividad, para abrir o cerrar una. Cerrar no borra: la conversación pasa a <em>Conversaciones anteriores</em>.</li>
+    <li><em>Conversaciones anteriores</em>: las cerradas, con su fecha. Puedes leerlas, continuarlas (cuenta para las 3 abiertas) o borrarlas para siempre (pide confirmación).</li>
+    <li><em>Modo rápido</em>: respuestas cortas. <em>Modo profundo</em>: respuestas más completas. <em>Modo automático</em>: Elton elige.</li>
+    <li><em>Comandos</em>: los comandos de terminal (abrir la tableta, el túnel, reiniciar Ollama…) con un botón <em>Copiar</em> en cada uno.</li>
+    <li><em>Cerrar sesión en los demás equipos</em>: saca a cualquier otro teléfono o navegador (por ejemplo, si pierdes uno). Este se queda dentro.</li>
+    <li><em>Cerrar sesión</em>: sale de la app en este equipo.</li>
+  </ul>
+  <p><strong>Comandos</strong> (como en la terminal): /memoria, /recordar &lt;texto&gt;, /olvidar &lt;número&gt;, /motores, /rendimiento, /comandos [tema], /limpiar.</p>
+  <p><strong>Comandos del asistente:</strong> /recordatorios, /recordatorio &lt;cuándo&gt; &lt;texto&gt; (por ejemplo /recordatorio mañana 9:00 llamar al dentista), /hecho &lt;número&gt;, /notas, /nota &lt;texto&gt;, /listas, /lista compras, /lista compras + leche, huevos, /hecho compras &lt;número&gt;, /borrar recordatorio|nota &lt;número&gt;, /borrar lista &lt;nombre&gt;. Las horas con dos puntos son de 24 h (21:00); «a las 9» sin am/pm se pregunta.</p>
+  <p>También puedes preguntar «¿Cómo abro la terminal de la tableta?»: Elton contesta con la guía de comandos tal cual, sin inventar.</p>
+  <form method="dialog"><button class="principal">Entendido</button></form>
+</dialog>
+<dialog id="panel" class="ayuda panel" aria-labelledby="titulo-panel">
+  <h2 id="titulo-panel">Recordatorios</h2>
+  <div id="panel-contenido" class="panel-contenido"><p>Cargando…</p></div>
+  <form method="dialog"><button class="principal">Cerrar</button></form>
+</dialog>
+<dialog id="panel-conversaciones" class="ayuda panel" aria-labelledby="titulo-conversaciones">
+  <h2 id="titulo-conversaciones">Conversaciones</h2>
+  <p id="conversaciones-aviso" class="suave" hidden></p>
+  <ul id="conversaciones-lista"></ul>
+  <div id="conversaciones-extra"></div>
+  <form method="dialog"><button class="principal">Volver</button></form>
+</dialog>
+<dialog id="panel-anteriores" class="ayuda panel" aria-labelledby="titulo-anteriores">
+  <h2 id="titulo-anteriores">Conversaciones anteriores</h2>
+  <p id="anteriores-aviso" class="suave" hidden></p>
+  <div id="anteriores-contenido"></div>
+  <form method="dialog"><button class="principal">Volver</button></form>
+</dialog>
+<dialog id="panel-equipos" class="ayuda panel" aria-labelledby="titulo-equipos">
+  <h2 id="titulo-equipos">Equipos</h2>
+  <div id="equipos-contenido" class="tarjetas"></div>
+  <p id="equipos-aviso" class="suave" hidden></p>
+  <p id="equipos-cargando" class="suave" hidden>Consultando los equipos…</p>
+  <form method="dialog"><button class="principal">Cerrar</button></form>
+</dialog>
+<dialog id="panel-archivos" class="ayuda panel" aria-labelledby="titulo-archivos">
+  <h2 id="titulo-archivos">Archivos</h2>
+  <div class="tarjetas">
+    <div class="tarjeta">
+      <strong>Respaldos (carpeta cifrada)</strong>
+      <span id="archivos-respaldos" class="suave">Comprobando…</span>
+      <button type="button" id="archivos-abrir">Abrir respaldos</button>
+    </div>
+  </div>
+  <p class="suave">Para respaldar escribe, por ejemplo, <em>/respaldar s23 fotos</em>. Pronto podrás navegar aquí los archivos de la MacBook, la tableta y el S23.</p>
+  <form method="dialog"><button class="principal">Cerrar</button></form>
+</dialog>
+<dialog id="respaldos" class="ayuda" aria-labelledby="titulo-respaldos">
+  <h2 id="titulo-respaldos">🔐 Carpeta de respaldos</h2>
+  <p id="respaldos-estado">Comprobando…</p>
+  <form id="form-respaldos" autocomplete="on">
+    <!-- Nombre fijo y oculto: el gestor de contraseñas del teléfono la guarda aparte de la de la app. -->
+    <input type="text" name="username" value="respaldos-elton" autocomplete="username" hidden readonly>
+    <label for="clave-respaldos">Contraseña de los respaldos (no la de la app)</label>
+    <input id="clave-respaldos" name="password" type="password" autocomplete="current-password" maxlength="1024" required>
+    <button type="submit" class="principal" id="boton-abrir-respaldos">Abrir</button>
+  </form>
+  <form method="dialog"><button>Cerrar</button></form>
+</dialog>
+<dialog id="comandos" class="ayuda comandos" aria-labelledby="titulo-comandos">
+  <h2 id="titulo-comandos">Comandos de terminal</h2>
+  <div id="comandos-contenido" class="comandos-contenido"><p>Cargando…</p></div>
+  <form method="dialog"><button class="principal">Cerrar</button></form>
+</dialog>
+</body>
+</html>

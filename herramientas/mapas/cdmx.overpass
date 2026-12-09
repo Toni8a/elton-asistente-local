@@ -1,0 +1,15 @@
+[out:json][timeout:300][bbox:19.04,-99.37,19.60,-98.94];
+(
+  nwr["amenity"]["name"];
+  nwr["shop"]["name"];
+  nwr["tourism"]["name"];
+  nwr["leisure"~"park|sports_centre|stadium"]["name"];
+  nwr["railway"="station"]["name"];
+  nwr["public_transport"="station"]["name"];
+  node["highway"="bus_stop"]["name"]["network"~"Metrob",i];
+  nwr["place"~"suburb|neighbourhood|quarter|borough|city_block"]["name"];
+  relation["boundary"="administrative"]["admin_level"="9"]["name"];
+  nwr["healthcare"]["name"];
+  nwr["office"="government"]["name"];
+);
+out center tags;
